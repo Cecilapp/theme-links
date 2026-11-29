@@ -24,7 +24,7 @@
           {%- endfor ~%}
           {#- email link ~#}
           {%- if site.author.email is defined ~%}
-          <a href="mailto:{{ site.author.email }}" target="_blank" title="{% trans %}Email me{% endtrans %}">
+          <a href="mailto:{{ site.author.email }}" title="{% trans %}Email me{% endtrans %}">
             <span class="social-icon social-email">{{ fontawesome.icon('envelope', 'regular', '2xl') ~}}</span>
             <span class="sr-only">{% trans %}Email me{% endtrans %}</span>
           </a>
