@@ -155,9 +155,12 @@
   .button-media {
     @apply bg-inherit;
   }
-  .button-media img,
   .button-media video {
     @apply object-contain;
+  }
+  /* square image (already cropped when built, except vector images) */
+  .button-media img {
+    @apply w-full aspect-square object-cover;
   }
 
   /* social identities */
