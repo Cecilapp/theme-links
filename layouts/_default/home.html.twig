@@ -2,8 +2,9 @@
 
         {%- block main ~%}
         {#- default blocks if none are defined in the front matter ~#}
-        {%- set blocks = page.blocks|default([{name: 'content'}, {name: 'links'}, {name: 'social'}]) ~%}
+        {%- set blocks = page.blocks|default([{type: 'content'}, {type: 'links'}, {type: 'social'}]) ~%}
         {%- for block in blocks ~%}
-          {{- include('blocks/' ~ block.name ~ '.html.twig', {block: block, block_index: loop.index, options: block.options|default([])}) ~}}
+          {#- template of the block from its "type" ("name" is deprecated, kept for backward compatibility) ~#}
+          {{- include('blocks/' ~ (block.type ?? block.name) ~ '.html.twig', {block: block, block_index: loop.index, options: block.options|default([])}) ~}}
         {%- endfor ~%}
         {%- endblock main ~%}

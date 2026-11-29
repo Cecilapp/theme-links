@@ -3,15 +3,18 @@
 blocks:
   type: list
   label: Blocks
-  description: Blocks of the page, rendered in order by "layouts/blocks/<name>.html.twig" (content, links and social by default).
+  description: Blocks of the page, rendered in order by "layouts/blocks/<type>.html.twig" (content, links and social by default).
   items:
     type: map
     fields:
+      type:
+        type: string
+        label: Type
+        description: "Block template: content (Markdown body), links (list of links), social (social identities from configuration) or a custom block."
       name:
         type: string
-        required: true
-        label: Name
-        description: "Block template: content (Markdown body), links (list of links), social (social identities from configuration) or a custom block."
+        label: Name (deprecated)
+        description: Deprecated alias of "type", used only if the block has no type.
       options:
         type: map
         label: Options
