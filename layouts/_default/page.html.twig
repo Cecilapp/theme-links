@@ -10,6 +10,17 @@
     </style>
     {{- include('partials/fontawesome.twig') ~}}
     {{- include('partials/pwa.html.twig', {site}, with_context = false) ~}}
+    {#- applies the color scheme before rendering, to avoid a flash of the light theme ~#}
+    <script>{% apply minify_js ~%}
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    {% endapply %}</script>
   </head>
   <body>
     <div class="layout">
