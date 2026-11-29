@@ -85,8 +85,8 @@
         shareButton.addEventListener('click', async () => {
           try {
             const shareData = {
-              text: '{{ site.title }}',
-              url: '{{ url(page, {canonical: true}) }}',
+              text: '{{ site.title|e('js') }}',
+              url: '{{ url(page, {canonical: true})|e('js') }}',
             };
             await navigator.share(shareData);
           } catch (err) {
