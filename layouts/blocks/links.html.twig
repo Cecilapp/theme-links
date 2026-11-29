@@ -42,7 +42,7 @@
                   asset(link.image),
                   attributes={
                     alt: link.title|default ? '' : link.alt|default(''),
-                    fetchpriority: 'high'
+                    loading: 'lazy'
                   },
                   options={
                     responsive: true,
