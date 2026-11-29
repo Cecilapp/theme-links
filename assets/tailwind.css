@@ -156,9 +156,10 @@
   .button-media {
     @apply bg-inherit;
   }
+  /* fills the button width, whatever the intrinsic size, with rounded corners */
   .button-media img,
   .button-media video {
-    @apply object-contain;
+    @apply w-full h-auto object-contain rounded-md;
   }
 
   /* social identities */
