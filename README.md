@@ -6,9 +6,14 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 
 ## Features
 
-- Template blocks
-- Dark mode
-- Etc.
+- Page built from reusable blocks (content, links, social identities)
+- Links as buttons with custom colors (auto contrast text), Font Awesome icons or website images
+- Image and video links
+- Light/dark color scheme, following the system preference, with a toggle button
+- Native share button (when supported by the browser)
+- Accessible: semantic markup, keyboard focus, reduced motion support
+- Customizable with Tailwind CSS semantic classes
+- English and French translations
 
 ## Installation
 
