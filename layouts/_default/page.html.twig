@@ -9,7 +9,7 @@
       {{ asset('styles.css')|inline }}
     </style>
     {{- include('partials/fontawesome.twig') ~}}
-    {{- include('partials/pwa.html.twig', {site}, with_context = false) ~}}
+    {{- include('partials/pwa.html.twig', {site}, with_context = false, ignore_missing = true) ~}}
     {#- applies the color scheme before rendering, to avoid a flash of the light theme ~#}
     <script>{% apply minify_js ~%}
       (function () {
