@@ -1,5 +1,6 @@
 {%- import 'macros/fontawesome.twig' as fontawesome -%}
-{%- set options = options|merge(site.links.buttons) -%}
+{#- block options override the site configuration -#}
+{%- set options = site.links.buttons|default({})|merge(options|default({})) -%}
 {#- links are the block items (fallback to page links for backward compatibility) -#}
 {%- set links = block.items|default(page.links|default([])) -%}
 {#- unique prefix to allow several links blocks in the same page -#}
