@@ -69,6 +69,8 @@ Each links block is rendered as an `<ol class="buttons">` with a unique id (`but
 
 > If a `links` block has no `items`, the page `links` variable is used as a fallback (backward compatibility).
 
+If the home page has no `blocks`, the default ones are displayed: `content`, `links` (from the page `links` variable) and `social`.
+
 ### Configuration
 
 ```yaml
