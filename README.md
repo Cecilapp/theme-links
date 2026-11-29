@@ -55,6 +55,8 @@ blocks:
       - title: <title>
         url: <url>
         image: <path or URL>  # optional, displays an image
+      - image: <path or URL>
+        alt: <text>           # alternative text, used only if the link has no title
       - title: <title>
         video: <path>         # optional, displays a video
   - name: social

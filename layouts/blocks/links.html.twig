@@ -18,23 +18,30 @@
               {%- set luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2] -%}
               {%- set button_style = ' style="border:0;background-color:' ~ link.color ~ ';color:' ~ (luminance > 0.179 ? '#000' : '#fff') ~ '"' -%}
             {%- endif -%}
-            {#- link ~#}
-            <a id="{{ prefix }}-{{ loop.index }}"{% if link.url|default %} href="{{ link.url }}"{% endif %} target="_blank">
-              {#- video -#}
-              {%- if link.video|default ~%}
-              <div class="button button-media">
-                <video controls>
-                  <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
-                </video>
-                <div>{{ link.title|default }}</div>
+            {#- video: not wrapped in a link, as its controls are interactive -#}
+            {%- if link.video|default ~%}
+            <div id="{{ prefix }}-{{ loop.index }}" class="button button-media">
+              <video controls preload="metadata">
+                <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
+              </video>
+              {%- if link.title|default ~%}
+              <div>
+                {%- if link.url|default %}<a href="{{ link.url }}" target="_blank">{{ link.title }}</a>{% else %}{{ link.title }}{% endif -%}
               </div>
+              {%- endif ~%}
+            </div>
+            {%- else -%}
+            {#- link (a <div> if there is no URL) -#}
+            {%- set tag = link.url|default ? 'a' : 'div' ~%}
+            <{{ tag }} id="{{ prefix }}-{{ loop.index }}"{% if link.url|default %} href="{{ link.url }}" target="_blank"{% endif %}>
               {#- image -#}
-              {%- elseif link.image|default ~%}
+              {%- if link.image|default ~%}
+              {#- the image is decorative if the title is displayed ~#}
               <div class="button button-media">
                 {{ html(
                   asset(link.image),
                   attributes={
-                    alt: link.title|default,
+                    alt: link.title|default ? '' : link.alt|default(''),
                     fetchpriority: 'high'
                   },
                   options={
@@ -42,7 +49,9 @@
                     formats: ['webp']
                   }
                 ) }}
-                <div>{{ link.title|default }}</div>
+                {%- if link.title|default ~%}
+                <div>{{ link.title }}</div>
+                {%- endif ~%}
               </div>
               {#- button -#}
               {%- else ~%}
@@ -65,19 +74,9 @@
                 {%- endif ~%}
               </div>
               {%- endif ~%}
-            </a>
+            </{{ tag }}>
+            {%- endif ~%}
           </li>
           {%- endfor ~%}
         </ol>
-        {%- if links|filter(link => link.video|default)|length > 0 ~%}
-        <script>
-          window.addEventListener('load', () => {
-            for (const video of document.querySelectorAll('#{{ prefix }} video')) {
-              video.controls = false
-              video.addEventListener('mouseover', () => { video.controls = 'controls' })
-              video.addEventListener('mouseout', () => { video.controls = false })
-            }
-          }, false)
-        </script>
-        {%- endif -%}
       {%- endif ~%}
