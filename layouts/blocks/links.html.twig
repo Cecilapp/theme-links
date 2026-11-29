@@ -10,16 +10,13 @@
         <ol id="{{ prefix }}" class="buttons">
           {%- for link in links ~%}
           <li>
-            {#- background color (from link) + text color (auto contrast) -#}
+            {#- background color (from link) + text color (black or white, whichever has the best WCAG contrast) -#}
             {%- set button_style = null -%}
             {%- if options.color|default('page') == 'page' and link.color|default -%}
-              {%- set rgb = link.color|hex_to_rgb ~%}
-            <style>{% apply minify_css ~%}
-              :root {
-                --{{ prefix }}-{{ loop.index }}-color: calc((((({{ rgb.red }} * 299) + ({{ rgb.green }} * 587) + ({{ rgb.blue }} * 114)) / 1000) - 128) * -1000);
-              }
-            {% endapply ~%}</style>
-              {%- set button_style = ' style="border:0;background-color:' ~ link.color ~ ';color:rgb(var(--' ~ prefix ~ '-' ~ loop.index ~ '-color),var(--' ~ prefix ~ '-' ~ loop.index ~ '-color),var(--' ~ prefix ~ '-' ~ loop.index ~ '-color))"' ~%}
+              {%- set rgb = link.color|hex_to_rgb -%}
+              {%- set channels = [rgb.red, rgb.green, rgb.blue]|map(c => (c / 255) <= 0.04045 ? (c / 255) / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4) -%}
+              {%- set luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2] -%}
+              {%- set button_style = ' style="border:0;background-color:' ~ link.color ~ ';color:' ~ (luminance > 0.179 ? '#000' : '#fff') ~ '"' -%}
             {%- endif -%}
             {#- link ~#}
             <a id="{{ prefix }}-{{ loop.index }}"{% if link.url|default %} href="{{ link.url }}"{% endif %} target="_blank">
