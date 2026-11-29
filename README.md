@@ -75,6 +75,16 @@ links:
     color: page # use links colors (`page`, default) or CSS colors (`css`)
 ```
 
+These options can be overridden per block, with `options`:
+
+```yaml
+blocks:
+  - name: links
+    options:
+      color: css
+    items: […]
+```
+
 ## Customization
 
 Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-icon`, `.button-favicon`, `.button-title`, `.button-media`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.

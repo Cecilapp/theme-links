@@ -1,2 +1,5 @@
 theme:
   - fontawesome
+links:
+  buttons:
+    color: page # use links colors (`page`) or CSS colors (`css`)
