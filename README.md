@@ -16,6 +16,7 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 - Accessible: semantic markup, keyboard focus, reduced motion support
 - Customizable with Tailwind CSS semantic classes
 - English and French translations
+- Front matter schema of the home page, validated by Cecil
 
 ## Installation
 
@@ -105,6 +106,12 @@ blocks:
       color: css
     items: […]
 ```
+
+### Front matter schema
+
+The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` (name, options and links) and `links` variables at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
+
+The schema can be extended or overridden in the site, with a `schemas/index.yml` file or the `pages.schema.index` configuration.
 
 ## Customization
 
