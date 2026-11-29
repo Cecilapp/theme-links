@@ -18,7 +18,7 @@ blocks:
       options:
         type: map
         label: Options
-        description: Block options, overriding the "links.buttons" configuration.
+        description: Options of a links block (ignored by the other types), overriding the "links.buttons" configuration.
         fields:
           color:
             type: string
@@ -28,7 +28,7 @@ blocks:
       items:
         type: list
         label: Links
-        description: Links of a links block.
+        description: Links of a links block, only for the links type (ignored by the content and social types).
         items: &link
           type: map
           fields:
