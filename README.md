@@ -70,7 +70,17 @@ blocks:
 ---
 ```
 
-If a link has no `icon`, the illustration image of the linked website (Open Graph, Twitter, etc.) is used instead. If no image is found, the `fallback` image (path to an asset) is displayed, if set.
+If a link has no `icon`, the illustration image of the linked website is used instead, cropped to a square. The image is searched in the website page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option).
+
+If no image is found, or if the website can't be fetched, the `fallback` image is displayed instead, if set:
+
+```yaml
+      - title: <title>
+        url: <url>
+        fallback: images/my-fallback.png # path of an asset (e.g. `assets/images/my-fallback.png`) or a remote URL
+```
+
+Without `fallback`, the button only displays its title. `fallback` is ignored if the link has an `icon`.
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 
