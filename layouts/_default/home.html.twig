@@ -1,7 +1,9 @@
 {% extends ['page.html.twig', '_default/page.html.twig'] %}
 
         {%- block main ~%}
-        {%- for block in page.blocks ~%}
+        {#- default blocks if none are defined in the front matter ~#}
+        {%- set blocks = page.blocks|default([{name: 'content'}, {name: 'links'}, {name: 'social'}]) ~%}
+        {%- for block in blocks ~%}
           {{- include('blocks/' ~ block.name ~ '.html.twig', {block: block, block_index: loop.index, options: block.options|default([])}) ~}}
         {%- endfor ~%}
         {%- endblock main ~%}
