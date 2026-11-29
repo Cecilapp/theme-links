@@ -1,0 +1,38 @@
+title: Jane Doe
+baseline: Developer, writer and coffee lover
+description: Demo of the Links theme for Cecil.
+baseurl: http://localhost:8000/
+author:
+  name: Jane Doe
+  url: https://cecil.app
+  email: jane.doe@example.com
+social:
+  github:
+    url: https://github.com/Cecilapp
+  mastodon:
+    url: https://mastodon.social
+  bluesky:
+    url: https://bsky.app
+  linkedin:
+    url: https://www.linkedin.com/showcase/cecilapp/
+  youtube:
+    url: https://youtube.com
+theme:
+  - links
+links:
+  buttons:
+    color: page # use links colors (`page`) or CSS colors (`css`)
+pages:
+  default:
+    sitemap:
+      published: false
+language: en
+languages:
+  - code: en
+    name: English
+    locale: en_US
+  - code: fr
+    name: Français
+    locale: fr_FR
+    config:
+      baseline: Développeuse, autrice et amatrice de café
