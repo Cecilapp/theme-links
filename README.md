@@ -46,7 +46,7 @@ blocks:
       - title: <title>
         url: <url>
         color: "<#hexa_code>" # optional
-        icon: <style>:<name>  # Font Awesome icon, optional (e.g. "brands:github")
+        icon: <style>:<name>  # Font Awesome icon, optional (e.g. "brands:github", or "house" for a solid icon)
       - title: <title>
         url: <url>
         fallback: <path>      # optional, image used if no image is found on the website
