@@ -141,8 +141,9 @@
   .button-favicon {
     @apply flex-none mx-2;
   }
+  /* square: cropped (centered) if needed */
   .button-favicon img {
-    @apply size-11 object-contain rounded;
+    @apply size-11 object-cover rounded;
   }
   .button-title {
     @apply grow text-base;
