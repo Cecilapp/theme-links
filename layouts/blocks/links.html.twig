@@ -36,16 +36,10 @@
             <{{ tag }} id="{{ prefix }}-{{ loop.index }}"{% if link.url|default %} href="{{ link.url }}" target="_blank"{% endif %}>
               {#- image -#}
               {%- if link.image|default ~%}
-              {#- square image: cropped (centered) to its smallest side, except for vector images (cropped by CSS) -#}
-              {%- set image = asset(link.image) -%}
-              {%- if image.subtype != 'image/svg+xml' and image.width and image.height and image.width != image.height -%}
-                {%- set size = min(image.width, image.height) -%}
-                {%- set image = image|resize(size, size) -%}
-              {%- endif -%}
               {#- the image is decorative if the title is displayed ~#}
               <div class="button button-media">
                 {{ html(
-                  image,
+                  asset(link.image),
                   attributes={
                     alt: link.title|default ? '' : link.alt|default(''),
                     loading: 'lazy'
