@@ -2,6 +2,8 @@
 
 _Links_ is a minimalist theme for creating link-focused pages with Cecil, powered by [Tailwind CSS](https://tailwindcss.com) and [Font Awesome](https://fontawesome.com).
 
+**[Demo](https://cecilapp.github.io/theme-links/)**
+
 ![Screenshot](./docs/screenshot.png)
 
 ## Features
@@ -111,6 +113,18 @@ composer require aligny/tailwind-builder
 ```bash
 vendor/bin/tailwind-builder assets/tailwind.css --minify
 ```
+
+### Demo site
+
+The `demo/` directory contains a demo website using the theme under development:
+
+```bash
+composer install
+php demo/link.php
+php cecil.phar serve demo
+```
+
+`demo/link.php` links the repository as `demo/themes/links`, and the Font Awesome theme as `demo/themes/fontawesome`.
 
 ## License
 
