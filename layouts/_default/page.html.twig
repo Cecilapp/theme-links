@@ -51,10 +51,10 @@
           }
         ) }}
         {#- name + baseline ~#}
-        <h1>
-          <div class="site-title">{{ site.title }}</div>
-          <div class="site-baseline">{{ site.baseline }}</div>
-        </h1>
+        <h1 class="site-title">{{ site.title }}</h1>
+        {%- if site.baseline|default ~%}
+        <p class="site-baseline">{{ site.baseline }}</p>
+        {%- endif ~%}
         {%- endblock header ~%}
       </header>
       <main class="main">
