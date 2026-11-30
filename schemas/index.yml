@@ -49,7 +49,7 @@ blocks:
               pattern: '^((solid|regular|brands):)?[a-z0-9-]+$'
               label: Icon
               description: 'Font Awesome icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon.'
-            fallback:
+            fallback_image:
               type: string
               format: path
               label: Fallback image

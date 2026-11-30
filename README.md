@@ -61,7 +61,7 @@ blocks:
         icon: <style>:<name>  # Font Awesome icon, optional (e.g. "brands:github", or "house" for a solid icon)
       - title: <title>
         url: <url>
-        fallback: <path>      # optional, image used if no image is found on the website
+        fallback_image: <path> # optional, image used if no image is found on the website
   - type: links
     items:
       - title: <title>
@@ -77,15 +77,15 @@ blocks:
 
 If a link has no `icon`, the illustration image of the linked website is used instead, cropped to a square. The image is searched in the website page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option).
 
-If no image is found, or if the website can't be fetched, the `fallback` image is displayed instead, if set:
+If no image is found, or if the website can't be fetched, the `fallback_image` is displayed instead, if set:
 
 ```yaml
       - title: <title>
         url: <url>
-        fallback: images/my-fallback.png # path of an asset (e.g. `assets/images/my-fallback.png`) or a remote URL
+        fallback_image: images/my-fallback.png # path of an asset (e.g. `assets/images/my-fallback.png`) or a remote URL
 ```
 
-Without `fallback`, the button only displays its title. `fallback` is ignored if the link has an `icon`.
+Without `fallback_image`, the button only displays its title. `fallback_image` is ignored if the link has an `icon`.
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 

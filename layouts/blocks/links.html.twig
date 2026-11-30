@@ -64,7 +64,7 @@
                 <span class="button-icon">{{ fontawesome.icon(icon|last, icon_style, '2xl') }}</span>
                 {%- elseif link.url|default -%}
                   {#- website image as icon fallback (wider than displayed, as it is cropped to a square: Open Graph images are landscape) ~#}
-                  {%- set website_image = image_from_website(link.url, {alt: '', loading: 'lazy', width: 100}, {responsive: 'density', fallback: link.fallback|default}) -%}
+                  {%- set website_image = image_from_website(link.url, {alt: '', loading: 'lazy', width: 100}, {responsive: 'density', fallback: link.fallback_image|default}) -%}
                   {%- if website_image ~%}
                 <span class="button-favicon">{{ website_image|raw }}</span>
                   {%- endif ~%}
