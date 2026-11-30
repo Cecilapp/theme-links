@@ -68,8 +68,3 @@ blocks:
             enum: [page, css]
             label: Buttons color
             description: Use links colors (page) or CSS colors (css).
-links:
-  type: list
-  label: Links (legacy)
-  description: Links used by a links block without items (backward compatibility), prefer the items of a links block.
-  items: *link
