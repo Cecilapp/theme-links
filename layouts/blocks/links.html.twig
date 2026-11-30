@@ -1,8 +1,8 @@
 {%- import 'macros/fontawesome.twig' as fontawesome -%}
 {#- block options override the site configuration -#}
 {%- set options = site.links.buttons|default({})|merge(options|default({})) -%}
-{#- links are the block items (fallback to page links for backward compatibility) -#}
-{%- set links = block.items|default(page.links|default([])) -%}
+{#- links are the block items -#}
+{%- set links = block.items|default([]) -%}
 {#- unique prefix to allow several links blocks in the same page -#}
 {%- set prefix = 'buttons-' ~ block_index|default(1) -%}
       {#- block links -#}
@@ -64,7 +64,7 @@
                 <span class="button-icon">{{ fontawesome.icon(icon|last, icon_style, '2xl') }}</span>
                 {%- elseif link.url|default -%}
                   {#- website image as icon fallback (wider than displayed, as it is cropped to a square: Open Graph images are landscape) ~#}
-                  {%- set website_image = image_from_website(link.url, {alt: '', loading: 'lazy', width: 100}, {responsive: 'density', fallback: link.fallback|default}) -%}
+                  {%- set website_image = image_from_website(link.url, {alt: '', loading: 'lazy', width: 100}, {responsive: 'density', fallback: link.fallback_image|default}) -%}
                   {%- if website_image ~%}
                 <span class="button-favicon">{{ website_image|raw }}</span>
                   {%- endif ~%}

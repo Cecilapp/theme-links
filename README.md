@@ -47,6 +47,8 @@ Only a `links` block accepts `items` and `options`.
 
 > **Upgrade from 3.x:** the type of a block was defined by its `name` key, replace it by `type` (e.g. `name: links` → `type: links`).
 
+> **Upgrade from 3.x:** the page `links` variable is no longer supported, move the links to the `items` of a `links` block.
+
 A block can be used several times, e.g. to display multiple lists of links:
 
 ```yaml
@@ -61,7 +63,7 @@ blocks:
         icon: <style>:<name>  # Font Awesome icon, optional (e.g. "brands:github", or "house" for a solid icon)
       - title: <title>
         url: <url>
-        fallback: <path>      # optional, image used if no image is found on the website
+        fallback_image: <path> # optional, image used if no image is found on the website
   - type: links
     items:
       - title: <title>
@@ -77,21 +79,19 @@ blocks:
 
 If a link has no `icon`, the illustration image of the linked website is used instead, cropped to a square. The image is searched in the website page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option).
 
-If no image is found, or if the website can't be fetched, the `fallback` image is displayed instead, if set:
+If no image is found, or if the website can't be fetched, the `fallback_image` is displayed instead, if set:
 
 ```yaml
       - title: <title>
         url: <url>
-        fallback: images/my-fallback.png # path of an asset (e.g. `assets/images/my-fallback.png`) or a remote URL
+        fallback_image: images/my-fallback.png # path of an asset (e.g. `assets/images/my-fallback.png`) or a remote URL
 ```
 
-Without `fallback`, the button only displays its title. `fallback` is ignored if the link has an `icon`.
+Without `fallback_image`, the button only displays its title. `fallback_image` is ignored if the link has an `icon`.
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 
-> If a `links` block has no `items`, the page `links` variable is used as a fallback (backward compatibility).
-
-If the home page has no `blocks`, the default ones are displayed: `content`, `links` (from the page `links` variable) and `social`.
+If the home page has no `blocks`, the default ones are displayed: `content` and `social`.
 
 ### Configuration
 
@@ -113,7 +113,7 @@ blocks:
 
 ### Front matter schema
 
-The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` (type, options and links) and `links` variables at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
+The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` variable (type, options and links) at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
 
 The schema uses the `when` rule (`items` and `options` allowed only for a `links` block), which requires Cecil 9.33 or later.
 

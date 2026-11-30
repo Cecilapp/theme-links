@@ -12,17 +12,6 @@ blocks:
         required: true
         label: Type
         description: "Block template: content (Markdown body), links (list of links), social (social identities from configuration) or a custom block."
-      options:
-        type: map
-        label: Options
-        description: Options of a links block, overriding the "links.buttons" configuration.
-        when: {type: links}
-        fields:
-          color:
-            type: string
-            enum: [page, css]
-            label: Buttons color
-            description: Use links colors (page) or CSS colors (css).
       items:
         type: list
         label: Links
@@ -49,7 +38,7 @@ blocks:
               pattern: '^((solid|regular|brands):)?[a-z0-9-]+$'
               label: Icon
               description: 'Font Awesome icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon.'
-            fallback:
+            fallback_image:
               type: string
               format: path
               label: Fallback image
@@ -68,8 +57,14 @@ blocks:
               format: path
               label: Video
               description: Video displayed full width instead of the button (path of an asset).
-links:
-  type: list
-  label: Links (legacy)
-  description: Links used by a links block without items (backward compatibility), prefer the items of a links block.
-  items: *link
+      options:
+        type: map
+        label: Options
+        description: Options of a links block, overriding the "links.buttons" configuration.
+        when: {type: links}
+        fields:
+          color:
+            type: string
+            enum: [page, css]
+            label: Buttons color
+            description: Use links colors (page) or CSS colors (css).
