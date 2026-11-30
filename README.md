@@ -43,7 +43,7 @@ The home page is built from the `blocks` array of its _front matter_, each block
 - `links`: list of links, defined in the block `items`
 - `social`: social identities (from `social` configuration)
 
-> The `name` key, used before `type`, is deprecated but still supported (backward compatibility).
+> **Upgrade from 3.x:** the type of a block was defined by its `name` key, replace it by `type` (e.g. `name: links` → `type: links`).
 
 A block can be used several times, e.g. to display multiple lists of links:
 

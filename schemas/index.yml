@@ -9,12 +9,9 @@ blocks:
     fields:
       type:
         type: string
+        required: true
         label: Type
         description: "Block template: content (Markdown body), links (list of links), social (social identities from configuration) or a custom block."
-      name:
-        type: string
-        label: Name (deprecated)
-        description: Deprecated alias of "type", used only if the block has no type.
       options:
         type: map
         label: Options
