@@ -47,6 +47,8 @@ Only a `links` block accepts `items` and `options`.
 
 > **Upgrade from 3.x:** the type of a block was defined by its `name` key, replace it by `type` (e.g. `name: links` → `type: links`).
 
+> **Upgrade from 3.x:** the page `links` variable is no longer supported, move the links to the `items` of a `links` block.
+
 A block can be used several times, e.g. to display multiple lists of links:
 
 ```yaml
@@ -89,9 +91,7 @@ Without `fallback_image`, the button only displays its title. `fallback_image` i
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 
-> If a `links` block has no `items`, the page `links` variable is used as a fallback (backward compatibility).
-
-If the home page has no `blocks`, the default ones are displayed: `content`, `links` (from the page `links` variable) and `social`.
+If the home page has no `blocks`, the default ones are displayed: `content` and `social`.
 
 ### Configuration
 
@@ -113,7 +113,7 @@ blocks:
 
 ### Front matter schema
 
-The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` (type, options and links) and `links` variables at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
+The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` variable (type, options and links) at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
 
 The schema uses the `when` rule (`items` and `options` allowed only for a `links` block), which requires Cecil 9.33 or later.
 
