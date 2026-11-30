@@ -43,6 +43,8 @@ The home page is built from the `blocks` array of its _front matter_, each block
 - `links`: list of links, defined in the block `items`
 - `social`: social identities (from `social` configuration)
 
+Only a `links` block accepts `items` and `options`.
+
 > **Upgrade from 3.x:** the type of a block was defined by its `name` key, replace it by `type` (e.g. `name: links` → `type: links`).
 
 A block can be used several times, e.g. to display multiple lists of links:
@@ -112,6 +114,8 @@ blocks:
 ### Front matter schema
 
 The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` (type, options and links) and `links` variables at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
+
+The schema uses the `when` rule (`items` and `options` allowed only for a `links` block), which requires Cecil 9.33 or later.
 
 The schema can be extended or overridden in the site, with a `schemas/index.yml` file or the `pages.schema.index` configuration.
 
