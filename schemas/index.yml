@@ -3,19 +3,20 @@
 blocks:
   type: list
   label: Blocks
-  description: Blocks of the page, rendered in order by "layouts/blocks/<name>.html.twig" (content, links and social by default).
+  description: Blocks of the page, rendered in order by "layouts/blocks/<type>.html.twig" (content, links and social by default).
   items:
     type: map
     fields:
-      name:
+      type:
         type: string
         required: true
-        label: Name
+        label: Type
         description: "Block template: content (Markdown body), links (list of links), social (social identities from configuration) or a custom block."
       options:
         type: map
         label: Options
-        description: Block options, overriding the "links.buttons" configuration.
+        description: Options of a links block, overriding the "links.buttons" configuration.
+        when: {type: links}
         fields:
           color:
             type: string
@@ -26,6 +27,7 @@ blocks:
         type: list
         label: Links
         description: Links of a links block.
+        when: {type: links}
         items: &link
           type: map
           fields:

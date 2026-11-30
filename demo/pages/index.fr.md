@@ -1,7 +1,7 @@
 ---
 blocks:
-  - name: content
-  - name: links
+  - type: content
+  - type: links
     items:
       - title: Cecil
         url: https://cecil.app
@@ -18,7 +18,7 @@ blocks:
       - title: Documentation
         url: https://cecil.app/documentation/
         icon: book # icône « solid » par défaut
-  - name: links
+  - type: links
     options:
       color: css # ignore les couleurs des liens
     items:
@@ -27,12 +27,12 @@ blocks:
         color: '#38BDF8'
       - title: Font Awesome
         url: https://fontawesome.com
-  - name: links
+  - type: links
     items:
       - title: Une région de formation d'étoiles
         url: https://unsplash.com/photos/a-star-forming-region-in-the-sky-IjEtFjxXweE
         image: https://images.unsplash.com/photo-1739614621579-8f8f396c7412?w=800
-  - name: social
+  - type: social
 ---
 👋 Ceci est une démo du [thème _Links_](https://github.com/Cecilapp/theme-links) pour [Cecil](https://cecil.app).
 

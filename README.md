@@ -37,19 +37,23 @@ theme:
 
 ### Blocks
 
-The home page is built from the `blocks` array of its _front matter_, each block being rendered by the template `layouts/blocks/<name>.html.twig`:
+The home page is built from the `blocks` array of its _front matter_, each block being rendered by the template `layouts/blocks/<type>.html.twig`:
 
 - `content`: page content (Markdown body)
 - `links`: list of links, defined in the block `items`
 - `social`: social identities (from `social` configuration)
+
+Only a `links` block accepts `items` and `options`.
+
+> **Upgrade from 3.x:** the type of a block was defined by its `name` key, replace it by `type` (e.g. `name: links` → `type: links`).
 
 A block can be used several times, e.g. to display multiple lists of links:
 
 ```yaml
 ---
 blocks:
-  - name: content
-  - name: links
+  - type: content
+  - type: links
     items:
       - title: <title>
         url: <url>
@@ -58,7 +62,7 @@ blocks:
       - title: <title>
         url: <url>
         fallback: <path>      # optional, image used if no image is found on the website
-  - name: links
+  - type: links
     items:
       - title: <title>
         url: <url>
@@ -67,7 +71,7 @@ blocks:
         alt: <text>           # alternative text, used only if the link has no title
       - title: <title>
         video: <path>         # optional, displays a video
-  - name: social
+  - type: social
 ---
 ```
 
@@ -101,7 +105,7 @@ These options can be overridden per block, with `options`:
 
 ```yaml
 blocks:
-  - name: links
+  - type: links
     options:
       color: css
     items: […]
@@ -109,7 +113,9 @@ blocks:
 
 ### Front matter schema
 
-The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` (name, options and links) and `links` variables at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
+The theme provides the [pages schema](https://cecil.app/documentation/configuration/pages/#pages-schema) of the home page (`schemas/index.yml`): Cecil validates its `blocks` (type, options and links) and `links` variables at build time, according to the `pages.validation` option, and tools like Cecil Desktop use the labels and descriptions to build an edit form.
+
+The schema uses the `when` rule (`items` and `options` allowed only for a `links` block), which requires Cecil 9.33 or later.
 
 The schema can be extended or overridden in the site, with a `schemas/index.yml` file or the `pages.schema.index` configuration.
 
