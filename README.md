@@ -9,8 +9,9 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 ## Features
 
 - Page built from reusable blocks (content, links, social identities)
-- Links as buttons with custom colors (auto contrast text), Font Awesome icons or website images (cropped to a square)
-- Image and video links (full width, with rounded corners)
+- Links as buttons with custom colors (auto contrast text) and a thumbnail: website image, Font Awesome icon or image
+- Thumbnail on the left of the title, or above it in large (featured links)
+- Video links (full width, with rounded corners)
 - Light/dark color scheme, following the system preference, with a toggle button
 - Native share button (when supported by the browser)
 - Accessible: semantic markup, keyboard focus, reduced motion support
@@ -59,35 +60,68 @@ blocks:
     items:
       - title: <title>
         url: <url>
-        color: "<#hexa_code>" # optional
-        icon: <style>:<name>  # Font Awesome icon, optional (e.g. "brands:github", or "house" for a solid icon)
+        color: "<#hexa_code>"    # optional
+        thumbnail:               # optional (image of the website by default)
+          type: icon             # auto, icon, image or none
+          value: <style>:<name>  # e.g. "brands:github", or "house" for a solid icon
       - title: <title>
         url: <url>
-        fallback_image: <path> # optional, image used if no image is found on the website
   - type: links
+    options:
+      display: featured          # large thumbnails, above the titles
     items:
       - title: <title>
         url: <url>
-        image: <path or URL>  # optional, displays an image
-      - image: <path or URL>
-        alt: <text>           # alternative text, used only if the link has no title
+        thumbnail:
+          type: image
+          value: <path or URL>
+      - thumbnail:
+          type: image
+          value: <path or URL>
+        alt: <text>              # alternative text, used only if the link has no title
       - title: <title>
-        video: <path>         # optional, displays a video
+        video: <path>            # optional, displays a video
   - type: social
 ---
 ```
 
-If a link has no `icon`, the illustration image of the linked website is used instead, cropped to a square. The image is searched in the website page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option).
+#### Thumbnail
 
-If no image is found, or if the website can't be fetched, the `fallback_image` is displayed instead, if set:
+The `thumbnail` of a link is defined by its `type` (required) and its `value`:
+
+| `type` | Thumbnail | `value` |
+|--------|-----------|---------|
+| `auto` (default) | Illustration image of the linked website | Fallback image (optional): path of an asset (e.g. `images/my-fallback.png` for `assets/images/my-fallback.png`) or a remote URL |
+| `icon` | Font Awesome icon | `<style>:<name>` (e.g. `brands:github`), or `<name>` for a solid icon |
+| `image` | Image | Path of an asset or a remote URL |
+| `none` | No thumbnail | — |
+
+Without `thumbnail`, the image of the linked website is used (`auto`). This image is searched in the website page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option). If no image is found, or if the website can't be fetched, the fallback image (`value`) is displayed instead, if set, otherwise the button only displays its title:
 
 ```yaml
       - title: <title>
         url: <url>
-        fallback_image: images/my-fallback.png # path of an asset (e.g. `assets/images/my-fallback.png`) or a remote URL
+        thumbnail:
+          type: auto
+          value: images/my-fallback.png
 ```
 
-Without `fallback_image`, the button only displays its title. `fallback_image` is ignored if the link has an `icon`.
+#### Display
+
+The `display` of a link defines where its thumbnail is displayed:
+
+- `classic` (default): on the left of the title, small (cropped to a square)
+- `featured`: above the title, in large (full button width)
+
+It can be set per link (`display: featured`), or for all the links of a block or of the site (see [Configuration](#configuration)).
+
+> **Upgrade from 4.x:** `icon`, `image` and `fallback_image` are replaced by `thumbnail` (and `display`):
+>
+> - `icon: <style>:<name>` → `thumbnail: {type: icon, value: <style>:<name>}`
+> - `fallback_image: <path>` → `thumbnail: {type: auto, value: <path>}`
+> - `image: <path>` → `thumbnail: {type: image, value: <path>}` and `display: featured` (the image is now displayed inside the button, with its color)
+>
+> The `.button-favicon` class is renamed `.button-thumbnail`.
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 
@@ -98,7 +132,8 @@ If the home page has no `blocks`, the default ones are displayed: `content` and 
 ```yaml
 links:
   buttons:
-    color: page # use links colors (`page`, default) or CSS colors (`css`)
+    color: page      # use links colors (`page`, default) or CSS colors (`css`)
+    display: classic # thumbnail on the left of the title (`classic`, default) or above it, in large (`featured`)
 ```
 
 These options can be overridden per block, with `options`:
@@ -108,8 +143,11 @@ blocks:
   - type: links
     options:
       color: css
+      display: featured
     items: […]
 ```
+
+The `display` option can also be overridden per link.
 
 ### Front matter schema
 
@@ -121,7 +159,7 @@ The schema can be extended or overridden in the site, with a `schemas/index.yml`
 
 ## Customization
 
-Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-icon`, `.button-favicon`, `.button-title`, `.button-media`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.
+Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-featured`, `.button-icon`, `.button-thumbnail`, `.button-title`, `.button-media`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.
 
 ## Development
 

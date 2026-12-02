@@ -23,7 +23,7 @@ blocks:
             title:
               type: string
               label: Title
-              description: Text of the link (required, except for an image or video link).
+              description: Text of the link (required, except for a featured or video link).
             url:
               type: string
               label: URL
@@ -33,21 +33,27 @@ blocks:
               pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'
               label: Color
               description: Background color of the button (hexadecimal code), ignored with the "css" buttons color.
-            icon:
+            thumbnail:
+              type: map
+              label: Thumbnail
+              description: Thumbnail of the link (by default, the image of the linked website).
+              fields:
+                type:
+                  type: string
+                  required: true
+                  enum: [auto, icon, image, none]
+                  label: Type
+                  description: Image of the linked website (auto), Font Awesome icon (icon), image (image) or no thumbnail (none).
+                value:
+                  type: string
+                  label: Value
+                  description: 'auto: fallback image, displayed if no image is found on the website (path of an asset or URL); icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon; image: path of an asset or URL.'
+                  when: {type: [auto, icon, image]}
+            display:
               type: string
-              pattern: '^((solid|regular|brands):)?[a-z0-9-]+$'
-              label: Icon
-              description: 'Font Awesome icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon.'
-            fallback_image:
-              type: string
-              format: path
-              label: Fallback image
-              description: Image displayed if no image is found on the linked website (path of an asset or URL), ignored with an icon.
-            image:
-              type: string
-              format: path
-              label: Image
-              description: Image displayed full width instead of the button (path of an asset or URL).
+              enum: [classic, featured]
+              label: Display
+              description: Thumbnail on the left of the title (classic) or above it, in large (featured), overriding the block option.
             alt:
               type: string
               label: Alternative text
@@ -68,3 +74,8 @@ blocks:
             enum: [page, css]
             label: Buttons color
             description: Use links colors (page) or CSS colors (css).
+          display:
+            type: string
+            enum: [classic, featured]
+            label: Display
+            description: Thumbnail on the left of the title (classic) or above it, in large (featured).
