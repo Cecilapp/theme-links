@@ -62,7 +62,7 @@ blocks:
               type: string
               format: path
               label: Video
-              description: Video displayed as a featured card, above the title (path of an asset or URL); the title is the link.
+              description: Video displayed as a featured card, above the title (path of an asset, URL of a video file or of a YouTube video); the title is the link.
       options:
         type: map
         label: Options

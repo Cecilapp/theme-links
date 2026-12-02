@@ -11,7 +11,7 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 - Page built from reusable blocks (content, links, social identities)
 - Links as buttons with custom colors (auto contrast text) and a thumbnail: website image, Font Awesome icon or image
 - Thumbnail on the left of the title, or above it in large (featured links)
-- Video links, displayed as featured cards (the video above the title)
+- Video links (video files or YouTube videos), displayed as featured cards
 - Light/dark color scheme, following the system preference, with a toggle button
 - Native share button (when supported by the browser)
 - Accessible: semantic markup, keyboard focus, reduced motion support
@@ -80,7 +80,7 @@ blocks:
           value: <path or URL>
         alt: <text>              # alternative text, used only if the link has no title
       - title: <title>
-        video: <path or URL>     # optional, displays a video (featured card, the title is the link)
+        video: <path or URL>     # optional, displays a video file or a YouTube video (featured card)
   - type: social
 ---
 ```
@@ -114,6 +114,16 @@ The `display` of a link defines where its thumbnail is displayed:
 - `featured`: above the title, in large (full button width)
 
 It can be set per link (`display: featured`), or for all the links of a block or of the site (see [Configuration](#configuration)).
+
+#### Video
+
+A link with a `video` is always displayed as a featured card: the video above the title, which is the link (the card itself is not, as the video controls are interactive). The `video` is a video file (path of an asset or remote URL), or a YouTube video URL (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`, etc.), embedded with the YouTube player (from `youtube-nocookie.com`, loaded lazily):
+
+```yaml
+      - title: <title>
+        url: https://www.youtube.com/watch?v=<id>
+        video: https://www.youtube.com/watch?v=<id>
+```
 
 > **Upgrade from 4.x:** `icon`, `image` and `fallback_image` are replaced by `thumbnail` (and `display`):
 >

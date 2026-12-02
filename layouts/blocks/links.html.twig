@@ -22,9 +22,15 @@
             {%- if link.video|default ~%}
             <div id="{{ prefix }}-{{ loop.index }}" class="button button-link button-featured button-video"{{ button_style|default }}>
               <span class="button-thumbnail">
+                {#- YouTube video (watch, short, live, embed or youtu.be URL): embedded player, without cookies -#}
+                {%- set youtube_id = link.video|preg_match_all('#^https?://(?:(?:www\\.|m\\.)?youtube(?:-nocookie)?\\.com/(?:watch\\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\\.be/)([\\w-]{11})#', 1)|first -%}
+                {%- if youtube_id ~%}
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ youtube_id }}" title="{{ link.title|default('YouTube video') }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                {%- else ~%}
                 <video controls preload="metadata">
                   <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
                 </video>
+                {%- endif ~%}
               </span>
               {%- if link.title|default ~%}
               <span class="button-title">

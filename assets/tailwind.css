@@ -178,6 +178,10 @@
   .button-video {
     @apply motion-safe:hover:scale-100 motion-safe:in-focus-visible:scale-100;
   }
+  /* embedded player (YouTube): 16:9 */
+  .button-video iframe {
+    @apply block w-full h-auto aspect-video;
+  }
   .button-video .button-title a {
     @apply text-inherit underline-offset-4 hover:underline focus-visible:outline-current;
   }
