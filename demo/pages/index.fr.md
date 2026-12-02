@@ -56,8 +56,12 @@ blocks:
         thumbnail:
           type: icon
           value: regular:newspaper
+      - title: Me at the zoo (vidéo YouTube)
+        url: https://www.youtube.com/watch?v=jNQXAC9IVRw
+        video: https://www.youtube.com/watch?v=jNQXAC9IVRw
+        color: '#FF0000'
   - type: social
 ---
 👋 Ceci est une démo du [thème _Links_](https://github.com/Cecilapp/theme-links) pour [Cecil](https://cecil.app).
 
-La page est construite à partir de blocs : ce contenu, trois listes de liens (icônes et couleurs, images des sites, miniatures mises en avant) et les identités sociales.
+La page est construite à partir de blocs : ce contenu, trois listes de liens (icônes et couleurs, images des sites, miniatures mises en avant et vidéo) et les identités sociales.
