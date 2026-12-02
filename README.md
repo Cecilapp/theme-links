@@ -11,7 +11,7 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 - Page built from reusable blocks (content, links, social identities)
 - Links as buttons with custom colors (auto contrast text) and a thumbnail: website image, Font Awesome icon or image
 - Thumbnail on the left of the title, or above it in large (featured links)
-- Video links (full width, with rounded corners)
+- Video links, displayed as featured cards (the video above the title)
 - Light/dark color scheme, following the system preference, with a toggle button
 - Native share button (when supported by the browser)
 - Accessible: semantic markup, keyboard focus, reduced motion support
@@ -80,7 +80,7 @@ blocks:
           value: <path or URL>
         alt: <text>              # alternative text, used only if the link has no title
       - title: <title>
-        video: <path>            # optional, displays a video
+        video: <path or URL>     # optional, displays a video (featured card, the title is the link)
   - type: social
 ---
 ```
@@ -123,7 +123,7 @@ It can be set per link (`display: featured`), or for all the links of a block or
 >
 > The old keys are not rejected by the front matter schema, but ignored: a link with `icon` or `image` displays the image of the linked website instead.
 >
-> CSS classes: `.button-favicon` is renamed `.button-thumbnail`, and an image link is no longer a `.button-media` (now used only by videos) but a `.button-featured` (e.g. `.button-media img` → `.button-featured .button-thumbnail img`). If your site compiles its own CSS (an `assets/tailwind.css` importing the theme one), update your custom styles, then rebuild it: an outdated `styles.css` lacks the new classes (thumbnails not resized, featured titles on the right of the image).
+> CSS classes: `.button-favicon` is renamed `.button-thumbnail`, and `.button-media` is removed: image and video links are `.button-featured` cards (e.g. `.button-media img` → `.button-featured .button-thumbnail img`), a video link being also a `.button-video`. If your site compiles its own CSS (an `assets/tailwind.css` importing the theme one), update your custom styles, then rebuild it: an outdated `styles.css` lacks the new classes (thumbnails not resized, featured titles on the right of the image).
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 
@@ -161,7 +161,7 @@ The schema can be extended or overridden in the site, with a `schemas/index.yml`
 
 ## Customization
 
-Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-featured`, `.button-icon`, `.button-thumbnail`, `.button-title`, `.button-media`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.
+Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-featured`, `.button-icon`, `.button-thumbnail`, `.button-title`, `.button-video`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.
 
 ## Development
 

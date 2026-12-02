@@ -62,7 +62,7 @@ blocks:
               type: string
               format: path
               label: Video
-              description: Video displayed full width instead of the button (path of an asset).
+              description: Video displayed as a featured card, above the title (path of an asset or URL); the title is the link.
       options:
         type: map
         label: Options

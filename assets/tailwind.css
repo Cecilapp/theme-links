@@ -167,19 +167,19 @@
     @apply block mx-0;
   }
   /* fills the button width, whatever the intrinsic size */
-  .button-featured .button-thumbnail img {
+  .button-featured .button-thumbnail img,
+  .button-featured .button-thumbnail video {
     @apply w-full h-auto object-contain rounded-none;
   }
   .button-featured .button-title {
     @apply grow-0 px-4 py-3;
   }
-  /* button with video */
-  .button-media {
-    @apply bg-inherit;
+  /* video: no zoom, as its controls are interactive; its title is the link, in the button text color */
+  .button-video {
+    @apply motion-safe:hover:scale-100 motion-safe:in-focus-visible:scale-100;
   }
-  /* fills the button width, whatever the intrinsic size, with rounded corners */
-  .button-media video {
-    @apply w-full h-auto object-contain rounded-md;
+  .button-video .button-title a {
+    @apply text-inherit underline-offset-4 hover:underline focus-visible:outline-current;
   }
 
   /* social identities */

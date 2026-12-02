@@ -18,16 +18,18 @@
               {%- set luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2] -%}
               {%- set button_style = ' style="border:0;background-color:' ~ link.color ~ ';color:' ~ (luminance > 0.179 ? '#000' : '#fff') ~ '"' -%}
             {%- endif -%}
-            {#- video: not wrapped in a link, as its controls are interactive -#}
+            {#- video: a featured card, not wrapped in a link, as its controls are interactive (the title is the link) -#}
             {%- if link.video|default ~%}
-            <div id="{{ prefix }}-{{ loop.index }}" class="button button-media">
-              <video controls preload="metadata">
-                <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
-              </video>
+            <div id="{{ prefix }}-{{ loop.index }}" class="button button-link button-featured button-video"{{ button_style|default }}>
+              <span class="button-thumbnail">
+                <video controls preload="metadata">
+                  <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
+                </video>
+              </span>
               {%- if link.title|default ~%}
-              <div>
+              <span class="button-title">
                 {%- if link.url|default %}<a href="{{ link.url }}" target="_blank">{{ link.title }}</a>{% else %}{{ link.title }}{% endif -%}
-              </div>
+              </span>
               {%- endif ~%}
             </div>
             {%- else -%}
