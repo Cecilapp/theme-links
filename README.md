@@ -121,7 +121,9 @@ It can be set per link (`display: featured`), or for all the links of a block or
 > - `fallback_image: <path>` → `thumbnail: {type: auto, value: <path>}`
 > - `image: <path>` → `thumbnail: {type: image, value: <path>}` and `display: featured` (the image is now displayed inside the button, with its color)
 >
-> The `.button-favicon` class is renamed `.button-thumbnail`.
+> The old keys are not rejected by the front matter schema, but ignored: a link with `icon` or `image` displays the image of the linked website instead.
+>
+> CSS classes: `.button-favicon` is renamed `.button-thumbnail`, and an image link is no longer a `.button-media` (now used only by videos) but a `.button-featured` (e.g. `.button-media img` → `.button-featured .button-thumbnail img`). If your site compiles its own CSS (an `assets/tailwind.css` importing the theme one), update your custom styles, then rebuild it: an outdated `styles.css` lacks the new classes (thumbnails not resized, featured titles on the right of the image).
 
 Each links block is rendered as an `<ol class="buttons">` with a unique id (`buttons-<block index>`), and each link has the id `buttons-<block index>-<link index>`.
 
