@@ -18,62 +18,63 @@
               {%- set luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2] -%}
               {%- set button_style = ' style="border:0;background-color:' ~ link.color ~ ';color:' ~ (luminance > 0.179 ? '#000' : '#fff') ~ '"' -%}
             {%- endif -%}
-            {#- video: not wrapped in a link, as its controls are interactive -#}
+            {#- video: a featured card, not wrapped in a link, as its controls are interactive (the title is the link) -#}
             {%- if link.video|default ~%}
-            <div id="{{ prefix }}-{{ loop.index }}" class="button button-media">
-              <video controls preload="metadata">
-                <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
-              </video>
+            <div id="{{ prefix }}-{{ loop.index }}" class="button button-link button-featured button-video"{{ button_style|default }}>
+              <span class="button-thumbnail">
+                {#- YouTube video (watch, short, live, embed or youtu.be URL): embedded player, without cookies -#}
+                {%- set youtube_id = link.video|preg_match_all('#^https?://(?:(?:www\\.|m\\.)?youtube(?:-nocookie)?\\.com/(?:watch\\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\\.be/)([\\w-]{11})#', 1)|first -%}
+                {%- if youtube_id ~%}
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ youtube_id }}" title="{{ link.title|default('YouTube video') }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                {%- else ~%}
+                <video controls preload="metadata">
+                  <source src="{{ asset(link.video) }}" type="{{ asset(link.video).subtype }}">
+                </video>
+                {%- endif ~%}
+              </span>
               {%- if link.title|default ~%}
-              <div>
+              <span class="button-title">
                 {%- if link.url|default %}<a href="{{ link.url }}" target="_blank">{{ link.title }}</a>{% else %}{{ link.title }}{% endif -%}
-              </div>
+              </span>
               {%- endif ~%}
             </div>
             {%- else -%}
             {#- link (a <div> if there is no URL) -#}
             {%- set tag = link.url|default ? 'a' : 'div' ~%}
             <{{ tag }} id="{{ prefix }}-{{ loop.index }}"{% if link.url|default %} href="{{ link.url }}" target="_blank"{% endif %}>
-              {#- image -#}
-              {%- if link.image|default ~%}
-              {#- the image is decorative if the title is displayed ~#}
-              <div class="button button-media">
-                {{ html(
-                  asset(link.image),
-                  attributes={
-                    alt: link.title|default ? '' : link.alt|default(''),
-                    loading: 'lazy'
-                  },
-                  options={
-                    responsive: true,
-                    formats: ['webp']
-                  }
-                ) }}
-                {%- if link.title|default ~%}
-                <div>{{ link.title }}</div>
-                {%- endif ~%}
-              </div>
-              {#- button -#}
-              {%- else ~%}
-              <div class="button button-link"{{ button_style|default }}>
-                {%- set website_image = null -%}
-                {%- if link.icon|default -%}
-                  {#- "<style>:<name>" or "<name>" (solid style by default) -#}
-                  {%- set icon = link.icon|split(':', 2) -%}
-                  {%- set icon_style = icon|length > 1 ? icon|first : 'solid' ~%}
-                <span class="button-icon">{{ fontawesome.icon(icon|last, icon_style, '2xl') }}</span>
-                {%- elseif link.url|default -%}
-                  {#- website image as icon fallback (wider than displayed, as it is cropped to a square: Open Graph images are landscape) ~#}
-                  {%- set website_image = image_from_website(link.url, {alt: '', loading: 'lazy', width: 100}, {responsive: 'density', fallback: link.fallback_image|default}) -%}
-                  {%- if website_image ~%}
-                <span class="button-favicon">{{ website_image|raw }}</span>
-                  {%- endif ~%}
+              {#- display: "classic" (thumbnail on the left of the title) or "featured" (large thumbnail above the title) -#}
+              {%- set display = link.display|default(options.display|default('classic')) -%}
+              {%- set featured = display == 'featured' -%}
+              {#- thumbnail: "auto" (image of the website, by default), "icon", "image" or "none" -#}
+              {%- set thumbnail = {type: 'auto'}|merge(link.thumbnail|default({})) -%}
+              {#- the image is decorative if the title is displayed -#}
+              {%- set image_attributes = {alt: link.title|default ? '' : link.alt|default(''), loading: 'lazy'} -%}
+              {#- classic: small image, cropped to a square (wider than displayed, as landscape images are cropped); featured: full width image -#}
+              {%- set image_options = featured ? {responsive: true, formats: ['webp']} : {responsive: 'density'} -%}
+              {%- if not featured -%}
+                {%- set image_attributes = image_attributes|merge({width: 100}) -%}
+              {%- endif -%}
+              {%- set thumbnail_html = null -%}
+              {%- set thumbnail_class = 'button-thumbnail' -%}
+              {%- if thumbnail.type == 'icon' and thumbnail.value|default -%}
+                {#- "<style>:<name>" or "<name>" (solid style by default) -#}
+                {%- set icon = thumbnail.value|split(':', 2) -%}
+                {%- set thumbnail_html = fontawesome.icon(icon|last, icon|length > 1 ? icon|first : 'solid', featured ? '4x' : '2xl') -%}
+                {%- set thumbnail_class = 'button-icon' -%}
+              {%- elseif thumbnail.type == 'image' and thumbnail.value|default -%}
+                {%- set thumbnail_html = html(asset(thumbnail.value), attributes=image_attributes, options=image_options|merge({formats: ['webp']})) -%}
+              {%- elseif thumbnail.type == 'auto' and link.url|default -%}
+                {#- the value is the fallback image, used if no image is found on the website -#}
+                {%- set thumbnail_html = image_from_website(link.url, image_attributes, image_options|merge({fallback: thumbnail.value|default})) -%}
+              {%- endif ~%}
+              <div class="button button-link{{ featured ? ' button-featured' }}"{{ button_style|default }}>
+                {%- if thumbnail_html ~%}
+                <span class="{{ thumbnail_class }}">{{ thumbnail_html|raw }}</span>
                 {%- endif ~%}
                 {%- if link.title|default ~%}
                 <span class="button-title">{{ link.title }}</span>
                 {%- endif ~%}
               </div>
-              {%- endif ~%}
             </{{ tag }}>
             {%- endif ~%}
           </li>

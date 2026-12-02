@@ -138,28 +138,52 @@
   .button-icon {
     @apply flex-none mx-4;
   }
-  .button-favicon {
-    @apply flex-none mx-2;
+  /* flex: no inline baseline gap, so that the thumbnail doesn't change the button height */
+  .button-thumbnail {
+    @apply flex flex-none mx-2;
   }
   /* square: cropped (centered) if needed */
-  .button-favicon img {
+  .button-thumbnail img {
     @apply size-11 object-cover rounded;
   }
   .button-title {
     @apply grow text-base;
   }
-  /* keeps the title centered when an icon is displayed */
-  .button-link:has(.button-icon, .button-favicon) .button-title {
+  /* keeps the title centered when a thumbnail is displayed */
+  .button-link:not(.button-featured):has(.button-icon, .button-thumbnail) .button-title {
     @apply pr-12;
   }
-  /* button with image or video */
-  .button-media {
-    @apply bg-inherit;
+  /* featured: large thumbnail above the title */
+  .button-featured {
+    @apply flex-col items-stretch;
   }
-  /* fills the button width, whatever the intrinsic size, with rounded corners */
-  .button-media img,
-  .button-media video {
-    @apply w-full h-auto object-contain rounded-md;
+  .button-featured .button-icon {
+    @apply mx-0 pt-6 pb-2;
+  }
+  .button-featured:not(:has(.button-title)) .button-icon {
+    @apply pb-6;
+  }
+  .button-featured .button-thumbnail {
+    @apply block mx-0;
+  }
+  /* fills the button width, whatever the intrinsic size */
+  .button-featured .button-thumbnail img,
+  .button-featured .button-thumbnail video {
+    @apply w-full h-auto object-contain rounded-none;
+  }
+  .button-featured .button-title {
+    @apply grow-0 px-4 py-3;
+  }
+  /* video: no zoom, as its controls are interactive; its title is the link, in the button text color */
+  .button-video {
+    @apply motion-safe:hover:scale-100 motion-safe:in-focus-visible:scale-100;
+  }
+  /* embedded player (YouTube): 16:9 */
+  .button-video iframe {
+    @apply block w-full h-auto aspect-video;
+  }
+  .button-video .button-title a {
+    @apply text-inherit underline-offset-4 hover:underline focus-visible:outline-current;
   }
 
   /* social identities */
