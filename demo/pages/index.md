@@ -6,26 +6,18 @@ blocks:
       - title: Cecil
         url: https://cecil.app
         color: '#163C56'
-        thumbnail:
-          type: icon
-          value: solid:rocket
+        icon: solid:rocket
       - title: Source code of the theme
         url: https://github.com/Cecilapp/theme-links
         color: '#000'
-        thumbnail:
-          type: icon
-          value: brands:github
+        icon: brands:github
       - title: Make a donation
         url: https://www.paypal.com/donate/?hosted_button_id=B93F9MKHFX7T6
         color: '#FED13C'
-        thumbnail:
-          type: icon
-          value: brands:paypal
+        icon: brands:paypal
       - title: Documentation
         url: https://cecil.app/documentation/
-        thumbnail:
-          type: icon
-          value: book # solid icon by default
+        icon: book # solid icon by default
   - type: links
     options:
       color: css # ignore links colors
@@ -37,28 +29,25 @@ blocks:
         url: https://fontawesome.com
       - title: Twig
         url: https://twig.symfony.com
-        thumbnail:
-          type: none
+        media: none
   - type: links
     options:
-      display: featured # large thumbnails, above the titles
+      display: featured # large visuals, above the titles
     items:
       - title: A star-forming region
         url: https://unsplash.com/photos/a-star-forming-region-in-the-sky-IjEtFjxXweE
-        thumbnail:
-          type: image
-          value: https://images.unsplash.com/photo-1739614621579-8f8f396c7412?w=800
+        media: https://images.unsplash.com/photo-1739614621579-8f8f396c7412?w=800
+        icon: solid:star # small icon before the title
       - title: Cecil on GitHub
         url: https://github.com/Cecilapp/Cecil
       - title: Read the blog
         url: https://cecil.app/blog/
         color: '#163C56'
-        thumbnail:
-          type: icon
-          value: regular:newspaper
+        icon: regular:newspaper
       - title: Me at the zoo (YouTube)
         url: https://www.youtube.com/watch?v=jNQXAC9IVRw
-        video: https://www.youtube.com/watch?v=jNQXAC9IVRw
+        media: https://www.youtube.com/watch?v=jNQXAC9IVRw
+        icon: brands:youtube
         color: '#FF0000'
   - type: social
 ---
