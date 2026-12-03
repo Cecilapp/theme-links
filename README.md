@@ -9,8 +9,8 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 ## Features
 
 - Page built from reusable blocks (content, links, social identities)
-- Links as buttons with custom colors (auto contrast text) and a thumbnail: website image, Font Awesome icon or image
-- Thumbnail on the left of the title, or above it in large (featured links)
+- Links as buttons with custom colors (auto contrast text), a Font Awesome icon and/or a media (image or video), or the image of the linked website
+- Visual on the left of the title, or above it in large (featured links)
 - Video links (video files or YouTube videos), displayed as featured cards
 - Light/dark color scheme, following the system preference, with a toggle button
 - Native share button (when supported by the browser)
@@ -60,70 +60,82 @@ blocks:
     items:
       - title: <title>
         url: <url>
+        icon: <style>:<name>     # optional, e.g. "brands:github", or "house" for a solid icon
         color: "<#hexa_code>"    # optional
-        thumbnail:               # optional (image of the website by default)
-          type: icon             # auto, icon, image or none
-          value: <style>:<name>  # e.g. "brands:github", or "house" for a solid icon
       - title: <title>
-        url: <url>
+        url: <url>               # without icon nor media: image of the linked website
   - type: links
     options:
-      display: featured          # large thumbnails, above the titles
+      display: featured          # large visuals, above the titles
     items:
       - title: <title>
         url: <url>
-        thumbnail:
-          type: image
-          value: <path or URL>
-      - thumbnail:
-          type: image
-          value: <path or URL>
+        media: <path or URL>     # image
+        icon: <style>:<name>     # optional, small icon before the title
+      - media: <path or URL>
         alt: <text>              # alternative text, used only if the link has no title
       - title: <title>
-        video: <path or URL>     # optional, displays a video file or a YouTube video (featured card)
+        url: <url>
+        media: <path or URL>     # video file or YouTube video (featured card)
   - type: social
 ---
 ```
 
-#### Thumbnail
+#### Link
 
-The `thumbnail` of a link is defined by its `type` (required) and its `value`:
+| Key | Description |
+|-----|-------------|
+| `title` | Text of the link (required, except for a featured or video link) |
+| `url` | Target of the link (without URL, the button is not clickable) |
+| `icon` | [Font Awesome](https://fontawesome.com/icons) icon: `<style>:<name>` (e.g. `brands:github`), or `<name>` for a solid icon |
+| `media` | Image or video: path of an asset (e.g. `images/photo.jpg` for `assets/images/photo.jpg`) or remote URL; `none` for no visual |
+| `display` | `classic` or `featured` (see [Display](#display)) |
+| `color` | Background color of the button (hexadecimal code) |
+| `alt` | Alternative text of the image, used only if the link has no title |
 
-| `type` | Thumbnail | `value` |
-|--------|-----------|---------|
-| `auto` (default) | Illustration image of the linked website | Fallback image (optional): path of an asset (e.g. `images/my-fallback.png` for `assets/images/my-fallback.png`) or a remote URL |
-| `icon` | Font Awesome icon | `<style>:<name>` (e.g. `brands:github`), or `<name>` for a solid icon |
-| `image` | Image | Path of an asset or a remote URL |
-| `none` | No thumbnail | — |
+#### Icon and media
 
-Without `thumbnail`, the image of the linked website is used (`auto`). This image is searched in the website page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option). If no image is found, or if the website can't be fetched, the fallback image (`value`) is displayed instead, if set, otherwise the button only displays its title:
+The visual of a link depends on its `icon`, its `media` and its `display`:
 
-```yaml
-      - title: <title>
-        url: <url>
-        thumbnail:
-          type: auto
-          value: images/my-fallback.png
-```
+| `icon` | `media` | `classic` | `featured` |
+|--------|---------|-----------|------------|
+| — | — | Image of the linked website, on the left | Image of the linked website, above |
+| ✓ | — | Icon, on the left | Large icon, above |
+| — | ✓ | Image (cropped to a square), on the left | Image, above |
+| ✓ | ✓ | Icon, on the left (the media is ignored) | Image above, icon before the title |
+| ✓/— | `none` | Icon if set, otherwise title only | Icon if set, otherwise title only |
+
+Without `icon` nor `media`, the image of the linked website is searched in its page, in this order: Open Graph and Twitter images, `image_src`, microdata, JSON-LD, first image of the content, then icons (`apple-touch-icon`, favicon). The result of this search is cached (see the Cecil `cache.assets.remote.ttl` option). If no image is found, or if the website can't be fetched, the button only displays its title: set a `media` or an `icon` to choose the visual.
 
 #### Display
 
-The `display` of a link defines where its thumbnail is displayed:
+The `display` of a link defines where its visual is displayed:
 
-- `classic` (default): on the left of the title, small (cropped to a square)
+- `classic` (default): on the left of the title, small (images are cropped to a square)
 - `featured`: above the title, in large (full button width)
 
 It can be set per link (`display: featured`), or for all the links of a block or of the site (see [Configuration](#configuration)).
 
 #### Video
 
-A link with a `video` is always displayed as a featured card: the video above the title, which is the link (the card itself is not, as the video controls are interactive). The `video` is a video file (path of an asset or remote URL), or a YouTube video URL (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`, etc.), embedded with the YouTube player (from `youtube-nocookie.com`, loaded lazily):
+A link whose `media` is a video is always displayed as a featured card: the video above the title, which is the link (the card itself is not, as the video controls are interactive). The video is a video file (path of an asset or remote URL, detected by its extension: `mp4`, `m4v`, `webm`, `ogv` or `mov`), or a YouTube video URL (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`, etc.), embedded with the YouTube player (from `youtube-nocookie.com`, loaded lazily):
 
 ```yaml
       - title: <title>
         url: https://www.youtube.com/watch?v=<id>
-        video: https://www.youtube.com/watch?v=<id>
+        media: https://www.youtube.com/watch?v=<id>
 ```
+
+> **Upgrade from 5.x:** `thumbnail` and `video` are replaced by `icon` and `media`:
+>
+> - `thumbnail: {type: icon, value: <style>:<name>}` → `icon: <style>:<name>`
+> - `thumbnail: {type: image, value: <path>}` → `media: <path>`
+> - `thumbnail: {type: none}` → `media: none`
+> - `thumbnail: {type: auto}` → remove it (default, without `icon` nor `media`)
+> - `thumbnail: {type: auto, value: <path>}` → `media: <path>` (or remove it, to keep the image of the linked website, without fallback)
+> - `video: <path or URL>` → `media: <path or URL>`
+>
+> The old keys are not rejected by the front matter schema, but ignored.
 
 > **Upgrade from 4.x:** `icon`, `image` and `fallback_image` are replaced by `thumbnail` (and `display`):
 >
@@ -145,7 +157,7 @@ If the home page has no `blocks`, the default ones are displayed: `content` and 
 links:
   buttons:
     color: page      # use links colors (`page`, default) or CSS colors (`css`)
-    display: classic # thumbnail on the left of the title (`classic`, default) or above it, in large (`featured`)
+    display: classic # visual on the left of the title (`classic`, default) or above it, in large (`featured`)
 ```
 
 These options can be overridden per block, with `options`:
@@ -171,7 +183,7 @@ The schema can be extended or overridden in the site, with a `schemas/index.yml`
 
 ## Customization
 
-Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-featured`, `.button-icon`, `.button-thumbnail`, `.button-title`, `.button-video`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.
+Templates only use semantic classes (`.layout`, `.header`, `.avatar`, `.site-title`, `.site-baseline`, `.content`, `.footer`, `.buttons`, `.button`, `.button-link`, `.button-featured`, `.button-icon`, `.button-thumbnail`, `.button-title`, `.button-title-icon`, `.button-video`, `.social`, `.social-icon`, `.social-<name>`, etc.): their appearance is defined in `assets/tailwind.css` and can be overridden in your own `assets/tailwind.css`.
 
 ## Development
 

@@ -3,4 +3,4 @@ theme:
 links:
   buttons:
     color: page # use links colors (`page`) or CSS colors (`css`)
-    display: classic # thumbnail on the left of the title (`classic`) or above it, in large (`featured`)
+    display: classic # visual on the left of the title (`classic`) or above it, in large (`featured`)

@@ -28,41 +28,29 @@ blocks:
               type: string
               label: URL
               description: Target of the link (without URL, the button is not clickable).
+            icon:
+              type: string
+              label: Icon
+              description: 'Font Awesome icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon. Displayed on the left of the title (classic), or above it in large (featured), or before the title (featured with a media).'
+            media:
+              type: string
+              format: path
+              label: Media
+              description: 'Image or video (path of an asset or URL; a video file or a YouTube video is always featured), or "none" for no visual. Without icon nor media, the image of the linked website is displayed.'
+            display:
+              type: string
+              enum: [classic, featured]
+              label: Display
+              description: Visual on the left of the title (classic) or above it, in large (featured), overriding the block option.
             color:
               type: string
               pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'
               label: Color
               description: Background color of the button (hexadecimal code), ignored with the "css" buttons color.
-            thumbnail:
-              type: map
-              label: Thumbnail
-              description: Thumbnail of the link (by default, the image of the linked website).
-              fields:
-                type:
-                  type: string
-                  required: true
-                  enum: [auto, icon, image, none]
-                  label: Type
-                  description: Image of the linked website (auto), Font Awesome icon (icon), image (image) or no thumbnail (none).
-                value:
-                  type: string
-                  label: Value
-                  description: 'auto: fallback image, displayed if no image is found on the website (path of an asset or URL); icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon; image: path of an asset or URL.'
-                  when: {type: [auto, icon, image]}
-            display:
-              type: string
-              enum: [classic, featured]
-              label: Display
-              description: Thumbnail on the left of the title (classic) or above it, in large (featured), overriding the block option.
             alt:
               type: string
               label: Alternative text
               description: Alternative text of the image, used only if the link has no title.
-            video:
-              type: string
-              format: path
-              label: Video
-              description: Video displayed as a featured card, above the title (path of an asset, URL of a video file or of a YouTube video); the title is the link.
       options:
         type: map
         label: Options
@@ -78,4 +66,4 @@ blocks:
             type: string
             enum: [classic, featured]
             label: Display
-            description: Thumbnail on the left of the title (classic) or above it, in large (featured).
+            description: Visual on the left of the title (classic) or above it, in large (featured).
