@@ -1,0 +1,25 @@
+Blocks: Blocs
+'Blocks of the page, rendered in order by "layouts/blocks/<type>.html.twig" (content, links and social by default).': 'Blocs de la page, affichés dans l’ordre par « layouts/blocks/<type>.html.twig » (content, links et social par défaut).'
+Type: Type
+'Block template: content (Markdown body), links (list of links), social (social identities from configuration) or a custom block.': 'Template du bloc : content (corps Markdown), links (liste de liens), social (identités sociales de la configuration) ou un bloc personnalisé.'
+Links: Liens
+'Links of a links block.': 'Liens d’un bloc links.'
+Title: Titre
+'Text of the link (required, except for a featured or video link).': 'Texte du lien (obligatoire, sauf pour un lien mis en avant ou une vidéo).'
+URL: URL
+'Target of the link (without URL, the button is not clickable).': 'Cible du lien (sans URL, le bouton n’est pas cliquable).'
+Icon: Icône
+'Font Awesome icon: "<style>:<name>" (e.g. "brands:github") or "<name>" for a solid icon. Displayed on the left of the title (classic), or above it in large (featured), or before the title (featured with a media).': 'Icône Font Awesome : « <style>:<name> » (ex. « brands:github ») ou « <name> » pour une icône pleine. Affichée à gauche du titre (classic), au-dessus en grand (featured), ou avant le titre (featured avec un média).'
+Media: Média
+'Image or video (path of an asset or URL; a video file or a YouTube video is always featured), or "none" for no visual. Without icon nor media, the image of the linked website is displayed.': 'Image ou vidéo (chemin d’un asset ou URL ; un fichier vidéo ou une vidéo YouTube est toujours mis en avant), ou « none » pour aucun visuel. Sans icône ni média, l’image du site lié est affichée.'
+Display: Affichage
+'Visual on the left of the title (classic) or above it, in large (featured), overriding the block option.': 'Visuel à gauche du titre (classic) ou au-dessus, en grand (featured), à la place de l’option du bloc.'
+Color: Couleur
+'Background color of the button (hexadecimal code), ignored with the "css" buttons color.': 'Couleur de fond du bouton (code hexadécimal), ignorée avec la couleur de boutons « css ».'
+'Alternative text': 'Texte alternatif'
+'Alternative text of the image, used only if the link has no title.': 'Texte alternatif de l’image, utilisé seulement si le lien n’a pas de titre.'
+Options: Options
+'Options of a links block, overriding the "links.buttons" configuration.': 'Options d’un bloc links, à la place de la configuration « links.buttons ».'
+'Buttons color': 'Couleur des boutons'
+'Use links colors (page) or CSS colors (css).': 'Utiliser les couleurs des liens (page) ou les couleurs CSS (css).'
+'Visual on the left of the title (classic) or above it, in large (featured).': 'Visuel à gauche du titre (classic) ou au-dessus, en grand (featured).'

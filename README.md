@@ -16,7 +16,7 @@ _Links_ is a minimalist theme for creating link-focused pages with Cecil, powere
 - Native share button (when supported by the browser)
 - Accessible: semantic markup, keyboard focus, reduced motion support
 - Customizable with Tailwind CSS semantic classes
-- English and French translations
+- English and French translations (templates and front matter schema)
 - Front matter schema of the home page, validated by Cecil
 
 ## Installation
@@ -180,6 +180,10 @@ The theme provides the [pages schema](https://cecil.app/documentation/configurat
 The schema uses the `when` rule (`items` and `options` allowed only for a `links` block), which requires Cecil 9.33 or later.
 
 The schema can be extended or overridden in the site, with a `schemas/index.yml` file or the `pages.schema.index` configuration.
+
+The labels and descriptions of the schema are translated in French (`translations/schemas.fr.yaml`): tools like Cecil Desktop show them in the language of the edited page, with Cecil 9.35 or later. Other languages can be added in the site, with a `translations/schemas.<locale>.yaml` file keyed by the English text.
+
+The file is generated from the schema with the demo site, which uses the theme (Cecil 9.35 or later): copy `translations/schemas.fr.yaml` into `demo/translations/`, run `php cecil.phar util:translations:extract --locale=fr --save --extension=yaml` in `demo/`, translate the new texts (prefixed with `NEW_`) of `demo/translations/schemas.fr.yaml`, and move it back into `translations/`.
 
 ## Customization
 
