@@ -183,7 +183,7 @@ The schema can be extended or overridden in the site, with a `schemas/index.yml`
 
 The labels and descriptions of the schema are translated in French (`translations/schemas.fr.yaml`): tools like Cecil Desktop show them in the language of the edited page, with Cecil 9.35 or later. Other languages can be added in the site, with a `translations/schemas.<locale>.yaml` file keyed by the English text.
 
-The file is generated from the schema with the demo site, which uses the theme (Cecil 9.35 or later): copy `translations/schemas.fr.yaml` into `demo/translations/`, run `php cecil.phar util:translations:extract --locale=fr --save` in `demo/`, translate the new texts (prefixed with `NEW_`) of `demo/translations/schemas.fr.yml`, and move it back as `translations/schemas.fr.yaml`.
+The file is generated from the schema with the demo site, which uses the theme (Cecil 9.35 or later): copy `translations/schemas.fr.yaml` into `demo/translations/`, run `php cecil.phar util:translations:extract --locale=fr --save --extension=yaml` in `demo/`, translate the new texts (prefixed with `NEW_`) of `demo/translations/schemas.fr.yaml`, and move it back into `translations/`.
 
 ## Customization
 
